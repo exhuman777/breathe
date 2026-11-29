@@ -1,123 +1,129 @@
+```text
+    __                    __  __       
+   / /_  ________  ____ _/ /_/ /_  ___ 
+  / __ \/ ___/ _ \/ __ `/ __/ __ \/ _ \
+ / /_/ / /  /  __/ /_/ / /_/ / / /  __/
+/_.___/_/   \___/\__,_/\__/_/ /_/\___/ 
 ```
- _                    ___ _   _
-| |__  _ __ ___      / _ (_) | |_  | |__
-| '_ \| '__/ _ \    / /_\/ | | __| | '_ \
-| |_) | | |  __/   / /_\\| | | |_  | | | |
-|_.__/|_|  \___|   \____/|_|  \__| |_| |_|
-```
+
+<p align="center"><em>Meditation for vibe coders. Breathe while Claude builds.</em></p>
 
 <p align="center">
-  <strong>Meditation for Vibe Coders</strong>
-</p>
-
-<p align="center">
-  <em>Breathe while Claude builds. Gong when it's time to code again.</em>
-</p>
-
-<p align="center">
-  <a href="#how-it-works">How it Works</a> &middot;
+  <a href="https://exhuman777.github.io/breathe">Website</a> &middot;
+  <a href="#install">Install</a> &middot;
   <a href="#techniques">Techniques</a> &middot;
-  <a href="#claude-code-hooks">Hooks</a> &middot;
-  <a href="https://exhuman777.github.io/breathe">Website</a>
+  <a href="#how-it-works">How it works</a> &middot;
+  <a href="LICENSE">MIT</a>
 </p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/runtime-Python_3-amber" alt="Python" />
-  <img src="https://img.shields.io/badge/deps-zero-black" alt="Zero Dependencies" />
-  <img src="https://img.shields.io/badge/vibes-immaculate-orange" alt="Vibes" />
-</p>
+## What it is
 
----
+breathe (breAIth) is a terminal app for people who code with Claude Code. When Claude starts working, it plays a guided breathing session with a rotating 3D wireframe. When Claude finishes or asks for permission, it plays a gong and gives control back to you. One Python file, no dependencies.
 
-## What
+## Why
 
-**breAIth** — a CLI meditation companion for developers using Claude Code.
-
-**Two modes:**
-
-- **Claude building** → 3D wireframe geometry breathes with you. Guided breathing. Timer.
-- **Claude idle / needs you** → Tamagotchi companion waits. Alerts when action needed.
-
-Meditation starts automatically when Claude starts working. Ends with a gong when Claude finishes or needs your input. Zero deps. Pure Python.
+Waiting for an agent is dead time. You open another tab and lose the thread. breathe fills that gap with a breath cycle, and a sound tells you when to return.
 
 ## Install
 
-```bash
-# One-liner
-curl -fsSL https://raw.githubusercontent.com/exhuman777/breathe/main/breathe.py -o ~/.local/bin/breathe && chmod +x ~/.local/bin/breathe
-```
+Requires Python 3 and macOS (sounds use `afplay` and system sounds).
 
 ```bash
-# Clone
+mkdir -p ~/.local/bin
+curl -fsSL https://raw.githubusercontent.com/exhuman777/breathe/main/breathe.py -o ~/.local/bin/breathe
+chmod +x ~/.local/bin/breathe
+```
+
+Or run from a clone:
+
+```bash
 git clone https://github.com/exhuman777/breathe.git
 cd breathe && python3 breathe.py
 ```
 
-## How it Works
-
-```
-You give Claude a task
-        ↓
-Claude starts building (high CPU)
-        ↓
-   breAIth activates → 3D geometry + guided breathing
-        ↓
-Claude finishes / needs input / permission
-        ↓
-   GONG → tamagotchi alert → "ACTION NEEDED"
-        ↓
-You switch back to code
-```
-
-When Claude is idle, a small ASCII companion waits for you. It blinks, looks around, shows rotating messages. Tech-romantic digital pet energy.
-
-## Techniques
-
-| Key | Technique | Pattern | Purpose |
-|-----|-----------|---------|---------|
-| **box** | Box | 4-4-4-4 | Stress control |
-| **relax** | 4-7-8 | 4-7-8 | Deep relaxation |
-| **focus** | Focus | 4-4-6-2 | Clarity |
-| **energy** | Energy | 20x fast + 15s hold | Activation |
-
-Press `t` to cycle techniques during a session. Each maps to a unique 3D wireframe shape.
-
-## Claude Code Hooks
-
-Auto-launch breAIth when Claude works. Auto-end when done.
+Connect it to Claude Code. This writes two scripts to `~/.claude/hooks/` and adds hook entries to `~/.claude/settings.json`:
 
 ```bash
-python3 breathe.py --install-hooks --confirm
+breathe --install-hooks --confirm
 ```
 
-Three hooks:
-- **PreToolUse** (Bash/Edit/Write) → launches in new Terminal (atomic lock, only one window ever)
-- **Stop** → signals end (Claude finished)
-- **Notification** (permission_prompt) → signals end (Claude needs input)
+(From a clone: `python3 breathe.py --install-hooks --confirm`.)
 
-## Controls
+## Usage
 
-| Key | Action |
-|-----|--------|
-| `t` | Cycle breathing technique |
-| `s` | Toggle sound on/off |
-| `q` / `ESC` | Quit |
+Start `breathe` in its own terminal window and leave it open. On first launch it asks for a mode, then a technique. It saves your choice in `~/.breaith/config.json`.
 
-## Sound
+```bash
+breathe                      # launch, use saved choice
+breathe --technique box      # start with a technique (box, relax, focus, energy)
+breathe --silent             # no sound
+```
 
-- **Gong** (Glass.aiff x3) → session end
-- **Alert** (Funk.aiff) → action needed
-- **Tick** (Tink.aiff) → breath phase transitions
-- `--silent` flag or `s` key to mute
+Keys: `t` cycles technique, `s` toggles sound, `Esc` or `h` goes back to the menu, `q` quits.
 
-## Requirements
+## Modes and techniques
 
-- Python 3.6+
-- macOS (Terminal.app hooks + system sounds)
-- Terminal with Unicode + 256 colors
+Two modes:
 
----
+- **Breathing:** guided breath cycle with 3D visuals.
+- **Meditation:** silent timer with geometry (wireframe, sacred geometry or Lissajous).
 
-<p align="center">
-  <sub>Built by <a href="https://github.com/exhuman777">exhuman</a>. Breathe between the builds.</sub>
-</p>
+Four techniques:
+
+| Key | Pattern (seconds) | Purpose |
+|-----|-------------------|---------|
+| `box` | 4-4-4-4 | stress control |
+| `relax` | 4-7-8 | deep relaxation |
+| `focus` | 4-4-6-2 | clarity |
+| `energy` | 20 fast breaths, then a 15 s hold | activation |
+
+One cycle of `box`:
+
+```text
+  inhale 4s     hold 4s      exhale 4s     hold 4s
+  ░░░▒▒▒▓▓██    ██████████   ██▓▓▒▒▒░░░    ░░░░░░░░░░
+```
+
+## How it works
+
+```text
+you send Claude a task
+        |
+Claude calls Bash / Edit / Write   -> PreToolUse hook touches /tmp/breathe-start-signal
+        |
+breathe wakes up: 3D shape + breath cycle
+        |
+Claude stops or asks permission    -> Stop / Notification hook touches /tmp/breathe-end-signal
+        |
+gong, optional journal line, back to idle
+```
+
+The hooks only touch signal files in `/tmp`. breathe polls them, and it also watches the modification time of Claude's transcript files under `~/.claude/projects/` to tell whether Claude is still working. While idle, a small companion and a starfield wait on screen.
+
+The three hooks that `--install-hooks` adds:
+
+- `PreToolUse` on `Bash|Edit|Write`: start signal (async).
+- `Stop`: end signal.
+- `Notification` on `permission_prompt`: end signal.
+
+After a session you can write a thought in a journal screen. Enter saves it to `~/.breaith/journal.md`, Esc skips.
+
+## What is inside
+
+```text
+breathe.py            the whole app (curses TUI, breathing engine, hook installer)
+hooks/
+  breathe-start.sh    touch /tmp/breathe-start-signal
+  breathe-stop.sh     touch /tmp/breathe-end-signal
+docs/index.html       landing page (GitHub Pages)
+CLAUDE.md             notes for working on the code
+LICENSE               MIT
+```
+
+## License
+
+[MIT](LICENSE).
+
+## Author
+
+[github.com/exhuman777](https://github.com/exhuman777)
